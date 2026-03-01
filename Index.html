@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>In-App RappiCuenta</title>
+
+<style>
+
+/* ===== SEQUEL SANS ===== */
+
+@font-face {
+  font-family: "Sequel Sans";
+  src: url("fonts/SequelSans-RomanHead.ttf") format("truetype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Sequel Sans";
+  src: url("fonts/SequelSans-BookHead.ttf") format("truetype");
+  font-weight: 450;
+}
+
+@font-face {
+  font-family: "Sequel Sans";
+  src: url("fonts/SequelSans-MediumHead.ttf") format("truetype");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Sequel Sans";
+  src: url("fonts/SequelSans-SemiBoldHead.ttf") format("truetype");
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: "Sequel Sans";
+  src: url("fonts/SequelSans-BoldHead.ttf") format("truetype");
+  font-weight: 700;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Sequel Sans", sans-serif;
+}
+
+/* OVERLAY */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: auto;
+}
+
+/* WRAPPER ESCALABLE */
+.modal-wrapper {
+  transform-origin: center center;
+}
+
+/* MODAL BASE */
+.modal {
+  position: relative;
+  width: 1080px;
+  height: 780px;
+}
+
+/* FONDO */
+.stamp-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* CONTENIDO */
+.modal-content {
+  position: absolute;
+  top: 0;
+  left: 285px;
+  width: calc(100% - 345px);
+  padding: 70px 80px;
+}
+
+/* BOTÓN CERRAR */
+.close-btn {
+  position: absolute;
+  left: 901px;
+  top: 100px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: black;
+  color: white;
+  border: none;
+  font-size: 40px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* ===== TEXTOS ===== */
+
+h1 {
+  font-size: 51px;
+  font-weight: 400; /* Base Roman */
+  letter-spacing: -2px;
+  position: relative;
+  top: 50px;
+}
+
+.san {
+  font-weight: 600; /* Semi Bold Head */
+}
+
+.rappi {
+  letter-spacing: -0.045em; /* Tracking -45 */
+}
+
+.subtitle {
+  font-size: 51px;
+  font-weight: 400; /* Roman Head */
+  margin-bottom: 40px;
+  position: relative;
+  top: 45px;
+}
+
+/* TASA */
+.rate {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  position: relative;
+  top: 10px;
+}
+
+.percent {
+  font-size: 123px;
+  font-weight: 700; /* Bold Head */
+  line-height: 1;
+}
+
+.ea {
+  font-size: 82px;
+  font-weight: 450; /* Book Head */
+}
+
+/* LÍNEA */
+.divider {
+  width: 578px;
+  height: 4px;
+  background: linear-gradient(90deg, #c7a4ff, #6a7cff);
+  margin: 10px 0;
+}
+
+/* DESCRIPCIÓN */
+.description {
+  font-size: 26px;
+  font-weight: 450; /* Book Head */
+  width: 578px;
+  margin-bottom: 40px;
+  position: relative;
+  top: 15px;
+}
+
+/* BOTÓN CTA */
+.cta {
+  width: 578px;
+  height: 65px;
+  font-size: 42px;
+  font-weight: 400; /* Roman Head */
+  border-radius: 50px;
+  border: 3px solid black;
+  background: white;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.cta:hover {
+  transform: translateY(-3px);
+}
+
+/* TÉRMINOS */
+.terms {
+  width: 100%;
+  max-width: 578px;
+  text-align: center;
+  margin-top: 15px;
+}
+
+/* PERSONAJE */
+.character {
+  position: absolute;
+  width: 192px;
+  height: 139px;
+  left: 735px;
+  top: 260px;
+}
+/* ===== ANIMACIÓN PERSONAJE ===== */
+
+@keyframes floatCharacter {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.character {
+  animation: floatCharacter 3s ease-in-out infinite;
+}
+.cta {
+  transition: all 0.3s ease;
+}
+
+.cta:hover {
+  background: black;
+  color: white;
+  transform: translateY(-3px);
+}
+
+.cta:hover .rappi {
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+  <div class="modal-wrapper">
+    <div class="modal">
+
+      <img src="img/stamp.svg" class="stamp-bg" alt="">
+
+      <button type="button" class="close-btn" aria-label="Cerrar">✕</button>
+
+      <div class="modal-content">
+
+        <h1>
+          <span class="san">San </span>
+          <span class="rappi">RappiCuenta</span>
+        </h1>
+
+        <p class="subtitle">Flechó tu bolsillo</p>
+
+        <div class="rate">
+          <span class="percent">9%</span>
+          <span class="ea">E.A</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="description">
+          Renta en <strong>Bolsillos y gana 1% cashback*</strong> en pedidos por Rappi.
+        </p>
+
+        <button class="cta">
+          Abrir <span class="rappi">RappiCuenta</span>
+        </button>
+
+        <p class="terms">Aplican T&C</p>
+
+      </div>
+
+      <img src="img/character.png" class="character" alt="">
+
+    </div>
+  </div>
+</div>
+
+<script>
+function scaleModal() {
+  const wrapper = document.querySelector('.modal-wrapper');
+  const baseWidth = 1080;
+  const scale = Math.min((window.innerWidth * 0.9) / baseWidth, 1);
+  wrapper.style.transform = `scale(${scale})`;
+}
+
+window.addEventListener('resize', scaleModal);
+window.addEventListener('load', scaleModal);
+
+document.querySelector('.close-btn').addEventListener('click', function() {
+  document.querySelector('.overlay').style.display = 'none';
+});
+</script>
+
+</body>
+</html>
